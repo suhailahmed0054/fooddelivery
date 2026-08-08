@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f4f1ea;
+  color: #131817;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.cinematic-scroll {
+  height: 420vh;
+  height: 420svh;
+}
+
+.cinematic-viewport {
+  height: 100vh;
+  height: 100svh;
+}
+
+.cinematic-building {
+  --hero-x: 0px;
+  --hero-y: 0px;
+  --hero-scale: 1.015;
+  transform: translate3d(var(--hero-x), var(--hero-y), 0) scale(var(--hero-scale));
+  transform-origin: center;
+  will-change: transform;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(177, 143, 84, 0.28);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgba(177, 143, 84, 0.75);
+  outline-offset: 3px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.premium-scrollbar {
+  scrollbar-color: rgba(177, 143, 84, 0.65) transparent;
+  scrollbar-width: thin;
+}
+
+.premium-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.premium-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.premium-scrollbar::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(177, 143, 84, 0.65);
+  background-clip: padding-box;
+}
+
+.premium-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(177, 143, 84, 0.85);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-bronze;
+  }
+
+  .logo-on-light {
+    filter: drop-shadow(0 0 0.7px rgba(19, 24, 23, 0.95))
+      drop-shadow(0 1px 0 rgba(19, 24, 23, 0.72));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .cinematic-scroll {
+    height: auto;
+  }
+
+  .cinematic-viewport {
+    position: relative;
+    min-height: 42rem;
+  }
+
+  .cinematic-building {
+    transform: none;
+    will-change: auto;
+  }
+
+  .cinematic-stages {
+    display: none;
+  }
+
+  .cinematic-reduced-copy {
+    display: block;
+  }
+}
